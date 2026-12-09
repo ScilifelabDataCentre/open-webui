@@ -19,6 +19,7 @@
 	import Image from './Image.svelte';
 	import FullHeightIframe from './FullHeightIframe.svelte';
 	import MCPApp from '$lib/components/chat/Messages/MCPApp.svelte';
+	import ToolApprovalPrompt from './ToolApprovalPrompt.svelte';
 	import { settings } from '$lib/stores';
 
 	export let id: string = '';
@@ -210,6 +211,15 @@
 				</div>
 			{/each}
 		</div>
+	{:else if needsApproval}
+		<!-- SciLifeLab: prominent approval prompt instead of the small inline Allow / Deny buttons -->
+		<ToolApprovalPrompt
+			name={attributes?.name ?? ''}
+			args={attributes?.arguments ?? ''}
+			disabled={resolving}
+			onAllow={() => onResolve(true)}
+			onDeny={() => onResolve(false)}
+		/>
 	{:else}
 		<!-- Tool call display -->
 		<div
