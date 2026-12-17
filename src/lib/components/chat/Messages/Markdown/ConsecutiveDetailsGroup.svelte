@@ -14,7 +14,9 @@
 	import XMark from '$lib/components/icons/XMark.svelte';
 	import FullHeightIframe from '$lib/components/common/FullHeightIframe.svelte';
 	import MCPApp, { type MCPAppEmbed } from '$lib/components/chat/Messages/MCPApp.svelte';
-	import ToolApprovalPrompt from '$lib/components/common/ToolApprovalPrompt.svelte';
+	// Begin SciLifeLab: prominent approval prompt instead of the small inline Allow / Deny buttons
+	import SciLifeLabToolApprovalPrompt from '$lib/components/common/SciLifeLabToolApprovalPrompt.svelte';
+	// End SciLifeLab: prominent approval prompt instead of the small inline Allow / Deny buttons
 
 	import { settings } from '$lib/stores';
 
@@ -268,7 +270,7 @@
 					{/if}
 				</div>
 
-				<!-- Chevron, SciLifeLab: prominent approval prompts instead of the small inline Allow / Deny buttons -->
+				<!-- Start: Chevron, SciLifeLab: prominent approval prompts instead of the small inline Allow / Deny buttons -->
 				<div class="flex shrink-0 self-center text-gray-400 dark:text-gray-500">
 					{#if open}
 						<ChevronUp strokeWidth="3.5" className="size-3" />
@@ -276,17 +278,18 @@
 						<ChevronDown strokeWidth="3.5" className="size-3" />
 					{/if}
 				</div>
+				<!--  End: Chevron, SciLifeLab: prominent approval prompts instead of the small inline Allow / Deny buttons -->
 			</div>
 		</div>
 	</div>
 
 	{#if !open && resolvable && pendingToolTokens.length > 0}
-		<!-- SciLifeLab: prominent approval prompts instead of the small inline Allow / Deny buttons -->
+		<!-- Start: SciLifeLab: prominent approval prompts instead of the small inline Allow / Deny buttons -->
 		<div class="mt-1 space-y-2">
 			{#each pendingToolTokens as token}
 				{@const pendingCallId = token?.attributes?.id ?? ''}
 				{#if token?.attributes?.name !== 'ask_user'}
-					<ToolApprovalPrompt
+					<SciLifeLabToolApprovalPrompt
 						name={token?.attributes?.name ?? ''}
 						args={token?.attributes?.arguments ?? ''}
 						disabled={!pendingCallId || resolvingCallId === pendingCallId}
@@ -299,6 +302,7 @@
 							{token?.attributes?.name ?? $i18n.t('tool')}
 						</span>
 					</div>
+		<!-- End: SciLifeLab: prominent approval prompts instead of the small inline Allow / Deny buttons -->
 				{/if}
 			{/each}
 		</div>
